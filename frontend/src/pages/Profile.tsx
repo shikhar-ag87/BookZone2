@@ -43,7 +43,9 @@ const Profile: React.FC = () => {
     const navigate = useNavigate();
     const [profile, setProfile] = useState<UserProfile | null>(null);
     const [genres, setGenres] = useState<Genre[]>([]);
-    const [genrePreferences, setGenrePreferences] = useState<GenrePreference[]>([]);
+    const [genrePreferences, setGenrePreferences] = useState<GenrePreference[]>(
+        []
+    );
     const [loading, setLoading] = useState(true);
     const [editing, setEditing] = useState(false);
     const [editingGenres, setEditingGenres] = useState(false);
@@ -59,7 +61,9 @@ const Profile: React.FC = () => {
         profile_picture_url: "",
     });
 
-    const [tempGenrePrefs, setTempGenrePrefs] = useState<Record<number, number>>({});
+    const [tempGenrePrefs, setTempGenrePrefs] = useState<
+        Record<number, number>
+    >({});
 
     useEffect(() => {
         fetchProfile();
@@ -99,10 +103,12 @@ const Profile: React.FC = () => {
 
     const fetchGenrePreferences = async () => {
         try {
-            const data = await api.get<GenrePreference[]>("/users/me/genre-preferences");
+            const data = await api.get<GenrePreference[]>(
+                "/users/me/genre-preferences"
+            );
             setGenrePreferences(data);
             const prefs: Record<number, number> = {};
-            data.forEach(p => prefs[p.genre_id] = p.preference_score);
+            data.forEach((p) => (prefs[p.genre_id] = p.preference_score));
             setTempGenrePrefs(prefs);
         } catch (err) {
             console.error("Failed to fetch genre preferences:", err);
@@ -126,12 +132,13 @@ const Profile: React.FC = () => {
             const updateData: any = {
                 full_name: formData.full_name,
             };
-            
+
             if (authUser?.role === "member") {
                 updateData.phone = formData.phone || null;
                 updateData.address = formData.address || null;
                 updateData.date_of_birth = formData.date_of_birth || null;
-                updateData.profile_picture_url = formData.profile_picture_url || null;
+                updateData.profile_picture_url =
+                    formData.profile_picture_url || null;
             }
 
             const updatedProfile = await api.put<UserProfile>(
@@ -162,14 +169,14 @@ const Profile: React.FC = () => {
     };
 
     const handleGenrePreferenceChange = (genreId: number, score: number) => {
-        setTempGenrePrefs(prev => ({
+        setTempGenrePrefs((prev) => ({
             ...prev,
-            [genreId]: score
+            [genreId]: score,
         }));
     };
 
     const handleRemoveGenrePreference = (genreId: number) => {
-        setTempGenrePrefs(prev => {
+        setTempGenrePrefs((prev) => {
             const newPrefs = { ...prev };
             delete newPrefs[genreId];
             return newPrefs;
@@ -182,17 +189,22 @@ const Profile: React.FC = () => {
         setSuccess(null);
 
         try {
-            const preferences = Object.entries(tempGenrePrefs).map(([genreId, score]) => ({
-                genre_id: parseInt(genreId),
-                preference_score: score
-            }));
+            const preferences = Object.entries(tempGenrePrefs).map(
+                ([genreId, score]) => ({
+                    genre_id: parseInt(genreId),
+                    preference_score: score,
+                })
+            );
 
             await api.put("/users/me/genre-preferences", preferences);
             await fetchGenrePreferences();
             setSuccess("Genre preferences updated successfully!");
             setEditingGenres(false);
         } catch (err: any) {
-            setError(err.response?.data?.detail || "Failed to update genre preferences");
+            setError(
+                err.response?.data?.detail ||
+                    "Failed to update genre preferences"
+            );
         } finally {
             setSaving(false);
         }
@@ -200,7 +212,9 @@ const Profile: React.FC = () => {
 
     const handleCancelGenrePreferences = () => {
         const prefs: Record<number, number> = {};
-        genrePreferences.forEach(p => prefs[p.genre_id] = p.preference_score);
+        genrePreferences.forEach(
+            (p) => (prefs[p.genre_id] = p.preference_score)
+        );
         setTempGenrePrefs(prefs);
         setEditingGenres(false);
         setError(null);
@@ -247,17 +261,25 @@ const Profile: React.FC = () => {
                 <div className="profile-card">
                     <div className="profile-avatar">
                         {profile.profile?.profile_picture_url ? (
-                            <img 
-                                src={profile.profile.profile_picture_url} 
+                            <img
+                                src={profile.profile.profile_picture_url}
                                 alt={profile.full_name}
                                 className="avatar-image"
                                 onError={(e) => {
-                                    e.currentTarget.style.display = 'none';
-                                    e.currentTarget.nextElementSibling?.classList.remove('hidden');
+                                    e.currentTarget.style.display = "none";
+                                    e.currentTarget.nextElementSibling?.classList.remove(
+                                        "hidden"
+                                    );
                                 }}
                             />
                         ) : null}
-                        <div className={`avatar-circle ${profile.profile?.profile_picture_url ? 'hidden' : ''}`}>
+                        <div
+                            className={`avatar-circle ${
+                                profile.profile?.profile_picture_url
+                                    ? "hidden"
+                                    : ""
+                            }`}
+                        >
                             {profile.full_name.charAt(0).toUpperCase()}
                         </div>
                         <div className="profile-role-badge">{profile.role}</div>
@@ -280,50 +302,64 @@ const Profile: React.FC = () => {
                                         <>
                                             <div className="info-item">
                                                 <label>Phone</label>
-                                                <p>{profile.profile?.phone || "Not provided"}</p>
+                                                <p>
+                                                    {profile.profile?.phone ||
+                                                        "Not provided"}
+                                                </p>
                                             </div>
                                             <div className="info-item">
                                                 <label>Address</label>
-                                                <p>{profile.profile?.address || "Not provided"}</p>
+                                                <p>
+                                                    {profile.profile?.address ||
+                                                        "Not provided"}
+                                                </p>
                                             </div>
                                             <div className="info-item">
                                                 <label>Date of Birth</label>
-                                                <p>{profile.profile?.date_of_birth ? formatDate(profile.profile.date_of_birth) : "Not provided"}</p>
+                                                <p>
+                                                    {profile.profile
+                                                        ?.date_of_birth
+                                                        ? formatDate(
+                                                              profile.profile
+                                                                  .date_of_birth
+                                                          )
+                                                        : "Not provided"}
+                                                </p>
                                             </div>
                                             <div className="info-item">
                                                 <label>Profile Picture</label>
-                                                <p>{profile.profile?.profile_picture_url ? (
-                                                    <a href={profile.profile.profile_picture_url} target="_blank" rel="noopener noreferrer">View Image</a>
-                                                ) : "Not provided"}</p>
+                                                <p>
+                                                    {profile.profile
+                                                        ?.profile_picture_url ? (
+                                                        <a
+                                                            href={
+                                                                profile.profile
+                                                                    .profile_picture_url
+                                                            }
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                        >
+                                                            View Image
+                                                        </a>
+                                                    ) : (
+                                                        "Not provided"
+                                                    )}
+                                                </p>
                                             </div>
                                             <div className="info-item">
                                                 <label>Membership Date</label>
-                                                <p>{profile.profile?.membership_date ? formatDate(profile.profile.membership_date) : "N/A"}</p>
+                                                <p>
+                                                    {profile.profile
+                                                        ?.membership_date
+                                                        ? formatDate(
+                                                              profile.profile
+                                                                  .membership_date
+                                                          )
+                                                        : "N/A"}
+                                                </p>
                                             </div>
                                         </>
                                     )}
-                                </div>
-                            </div>
-
-                            <div className="profile-section">
-                                <h2>Account Information</h2>
-                                <div className="info-grid">
-                                    <div className="info-item">
-                                        <label>Role</label>
-                                        <p className="role-display">{profile.role}</p>
-                                    </div>
-                                    <div className="info-item">
-                                        <label>Status</label>
-                                        <p className={`status-badge status-${profile.status}`}>{profile.status}</p>
-                                    </div>
-                                    <div className="info-item">
-                                        <label>Account Created</label>
-                                        <p>{formatDate(profile.created_at)}</p>
-                                    </div>
-                                    <div className="info-item">
-                                        <label>Last Updated</label>
-                                        <p>{formatDate(profile.updated_at)}</p>
-                                    </div>
                                 </div>
                             </div>
 
@@ -346,15 +382,11 @@ const Profile: React.FC = () => {
                                     </div>
                                     <div className="info-item">
                                         <label>Registration Date</label>
-                                        <p>
-                                            {formatDate(profile.created_at)}
-                                        </p>
+                                        <p>{formatDate(profile.created_at)}</p>
                                     </div>
                                     <div className="info-item">
                                         <label>Last Updated</label>
-                                        <p>
-                                            {formatDate(profile.updated_at)}
-                                        </p>
+                                        <p>{formatDate(profile.updated_at)}</p>
                                     </div>
                                 </div>
                             </div>
@@ -365,7 +397,9 @@ const Profile: React.FC = () => {
                                         <h2>Genre Preferences</h2>
                                         {!editingGenres && (
                                             <button
-                                                onClick={() => setEditingGenres(true)}
+                                                onClick={() =>
+                                                    setEditingGenres(true)
+                                                }
                                                 className="btn btn-secondary btn-sm"
                                             >
                                                 Edit Preferences
@@ -375,17 +409,36 @@ const Profile: React.FC = () => {
                                     {genrePreferences.length > 0 ? (
                                         <div className="genre-preferences">
                                             {genrePreferences.map((pref) => (
-                                                <div key={pref.genre_id} className="genre-pref-item">
-                                                    <span className="genre-name">{pref.genre_name}</span>
+                                                <div
+                                                    key={pref.genre_id}
+                                                    className="genre-pref-item"
+                                                >
+                                                    <span className="genre-name">
+                                                        {pref.genre_name}
+                                                    </span>
                                                     <span className="preference-score">
-                                                        {"★".repeat(Math.min(pref.preference_score, 10))}
-                                                        <span className="score-text">({pref.preference_score}/10)</span>
+                                                        {"★".repeat(
+                                                            Math.min(
+                                                                pref.preference_score,
+                                                                10
+                                                            )
+                                                        )}
+                                                        <span className="score-text">
+                                                            (
+                                                            {
+                                                                pref.preference_score
+                                                            }
+                                                            /10)
+                                                        </span>
                                                     </span>
                                                 </div>
                                             ))}
                                         </div>
                                     ) : (
-                                        <p className="no-data">No genre preferences set. Click "Edit Preferences" to add some!</p>
+                                        <p className="no-data">
+                                            No genre preferences set. Click
+                                            "Edit Preferences" to add some!
+                                        </p>
                                     )}
                                 </div>
                             )}
@@ -435,7 +488,9 @@ const Profile: React.FC = () => {
                                     {profile.role === "member" && (
                                         <>
                                             <div className="form-group">
-                                                <label htmlFor="phone">Phone</label>
+                                                <label htmlFor="phone">
+                                                    Phone
+                                                </label>
                                                 <input
                                                     type="tel"
                                                     id="phone"
@@ -448,7 +503,9 @@ const Profile: React.FC = () => {
                                             </div>
 
                                             <div className="form-group full-width">
-                                                <label htmlFor="address">Address</label>
+                                                <label htmlFor="address">
+                                                    Address
+                                                </label>
                                                 <textarea
                                                     id="address"
                                                     name="address"
@@ -461,24 +518,32 @@ const Profile: React.FC = () => {
                                             </div>
 
                                             <div className="form-group">
-                                                <label htmlFor="date_of_birth">Date of Birth</label>
+                                                <label htmlFor="date_of_birth">
+                                                    Date of Birth
+                                                </label>
                                                 <input
                                                     type="date"
                                                     id="date_of_birth"
                                                     name="date_of_birth"
-                                                    value={formData.date_of_birth}
+                                                    value={
+                                                        formData.date_of_birth
+                                                    }
                                                     onChange={handleChange}
                                                     disabled={saving}
                                                 />
                                             </div>
 
                                             <div className="form-group">
-                                                <label htmlFor="profile_picture_url">Profile Picture URL</label>
+                                                <label htmlFor="profile_picture_url">
+                                                    Profile Picture URL
+                                                </label>
                                                 <input
                                                     type="url"
                                                     id="profile_picture_url"
                                                     name="profile_picture_url"
-                                                    value={formData.profile_picture_url}
+                                                    value={
+                                                        formData.profile_picture_url
+                                                    }
                                                     onChange={handleChange}
                                                     placeholder="https://example.com/photo.jpg"
                                                     disabled={saving}
@@ -511,29 +576,46 @@ const Profile: React.FC = () => {
                         <div className="genre-preferences-edit">
                             <div className="profile-section">
                                 <h2>Edit Genre Preferences</h2>
-                                <p className="help-text">Select your favorite genres and rate them from 1-10</p>
+                                <p className="help-text">
+                                    Select your favorite genres and rate them
+                                    from 1-10
+                                </p>
                                 <div className="genre-list">
                                     {genres.map((genre) => {
-                                        const score = tempGenrePrefs[genre.id] || 0;
+                                        const score =
+                                            tempGenrePrefs[genre.id] || 0;
                                         const isSelected = score > 0;
-                                        
+
                                         return (
-                                            <div key={genre.id} className="genre-item">
+                                            <div
+                                                key={genre.id}
+                                                className="genre-item"
+                                            >
                                                 <div className="genre-header">
                                                     <label className="genre-checkbox">
                                                         <input
                                                             type="checkbox"
                                                             checked={isSelected}
                                                             onChange={(e) => {
-                                                                if (e.target.checked) {
-                                                                    handleGenrePreferenceChange(genre.id, 5);
+                                                                if (
+                                                                    e.target
+                                                                        .checked
+                                                                ) {
+                                                                    handleGenrePreferenceChange(
+                                                                        genre.id,
+                                                                        5
+                                                                    );
                                                                 } else {
-                                                                    handleRemoveGenrePreference(genre.id);
+                                                                    handleRemoveGenrePreference(
+                                                                        genre.id
+                                                                    );
                                                                 }
                                                             }}
                                                             disabled={saving}
                                                         />
-                                                        <span className="genre-label">{genre.name}</span>
+                                                        <span className="genre-label">
+                                                            {genre.name}
+                                                        </span>
                                                     </label>
                                                 </div>
                                                 {isSelected && (
@@ -543,10 +625,20 @@ const Profile: React.FC = () => {
                                                             min="1"
                                                             max="10"
                                                             value={score}
-                                                            onChange={(e) => handleGenrePreferenceChange(genre.id, parseInt(e.target.value))}
+                                                            onChange={(e) =>
+                                                                handleGenrePreferenceChange(
+                                                                    genre.id,
+                                                                    parseInt(
+                                                                        e.target
+                                                                            .value
+                                                                    )
+                                                                )
+                                                            }
                                                             disabled={saving}
                                                         />
-                                                        <span className="score-value">{score}/10</span>
+                                                        <span className="score-value">
+                                                            {score}/10
+                                                        </span>
                                                     </div>
                                                 )}
                                             </div>

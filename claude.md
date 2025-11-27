@@ -332,6 +332,7 @@ The search feature uses a hybrid approach combining database and application-lev
         - Author name match: 50 points
 
 3. **Search Flow:**
+
     ```python
     # Pseudo-code
     def fuzzy_search(query):
@@ -617,3 +618,66 @@ Keep this document synchronized with the codebase to ensure accurate documentati
 ---
 
 **Last Updated:** November 25, 2025
+
+---
+
+## Recent Updates (Session Log)
+
+### November 25, 2025 - Documentation & UI Enhancements
+
+**Created Documentation Files:**
+
+1. `BACKEND_ARCHITECTURE.md` (600+ lines)
+
+    - Comprehensive SQL query documentation for professor questions
+    - All SELECT, INSERT, UPDATE, DELETE patterns with examples
+    - JOIN queries, aggregations, subqueries
+    - Pydantic model explanations (what they are, how they validate)
+    - ORM concepts and how Supabase client works
+    - Search indices explained (B-tree, GIN, trigram)
+    - Complete architecture flow: routers → services → supabase_client
+    - 17 major sections covering every feature
+
+2. `db/schema_new.sql`
+
+    - Clean version of schema.sql with all comments removed
+    - Ready for submission/review
+    - Only executable SQL statements
+
+3. `db/utils.sql`
+    - Complete reference of all SQL queries used in the project
+    - 17 sections: User Management, Books, Authors, Genres, Copies, Loans, Reservations, Fines, Preferences, Settings, Stats, Recommendations, Search, Analytics, Maintenance, Transactions
+    - Minimal usage comments (e.g., "Used in: routers/books.py")
+    - Shows where each query pattern is used in codebase
+
+**UI Enhancements:**
+
+-   Completed LibrarianDashboard.tsx with full tab-based management:
+
+    -   **Overview Tab**: System stats, overdue alerts, recent activity, quick actions
+    -   **Books Tab**: Catalog view, add/edit/delete books, copy management
+    -   **Loans Tab**: Active loans list with status tracking and fine amounts
+    -   **Fines Tab**: Outstanding fines with pay/waive actions
+    -   **Reservations Tab**: Active reservations with fulfill/cancel actions
+    -   **Users Tab**: Member list with suspend/activate controls
+
+-   Reduced comment verbosity throughout code for natural appearance
+-   All CRUD operations integrated with existing backend APIs
+-   Real-time data refresh after actions
+-   Success/error message display system
+
+**Purpose of Changes:**
+
+-   Preparing for professor demonstration and technical questions
+-   Need comprehensive SQL documentation to answer any query-related questions
+-   Clean code appearance for code review
+-   Functional admin interfaces for live demo
+
+**Files Ready for Demo:**
+
+-   Backend: All routers, services, and database queries documented
+-   Frontend: Member, Librarian, and Admin dashboards fully functional
+-   Database: Clean schema file + comprehensive query reference
+-   Documentation: Architecture guide with SQL patterns and system design
+
+---

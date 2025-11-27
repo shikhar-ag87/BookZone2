@@ -79,42 +79,70 @@ export function Navbar() {
                             {(user.role === "librarian" ||
                                 user.role === "admin") && (
                                 <Link to="/manage" className="nav-link">
-                                    {user.role === "admin" ? "Admin Panel" : "Manage"}
+                                    {user.role === "admin"
+                                        ? "Admin Panel"
+                                        : "Manage"}
                                 </Link>
                             )}
 
                             {user.role === "member" && (
-                                <Link to="/recommendations" className="nav-link">
+                                <Link
+                                    to="/recommendations"
+                                    className="nav-link"
+                                >
                                     Recommendations
                                 </Link>
                             )}
 
                             <div className="nav-user">
-                                <Link to="/profile" className="user-profile-link">
+                                <Link
+                                    to="/profile"
+                                    className="user-profile-link"
+                                >
                                     {profilePicture ? (
-                                        <img 
-                                            src={profilePicture} 
+                                        <img
+                                            src={profilePicture}
                                             alt={user.full_name}
                                             className="user-avatar"
                                             onError={(e) => {
-                                                e.currentTarget.style.display = 'none';
-                                                const fallback = e.currentTarget.nextElementSibling as HTMLElement;
-                                                if (fallback) fallback.style.display = 'flex';
+                                                e.currentTarget.style.display =
+                                                    "none";
+                                                const fallback = e.currentTarget
+                                                    .nextElementSibling as HTMLElement;
+                                                if (fallback)
+                                                    fallback.style.display =
+                                                        "flex";
                                             }}
                                         />
                                     ) : null}
-                                    <div 
-                                        className="user-avatar-fallback" 
-                                        style={{ display: profilePicture ? 'none' : 'flex' }}
+                                    <div
+                                        className="user-avatar-fallback"
+                                        style={{
+                                            display: profilePicture
+                                                ? "none"
+                                                : "flex",
+                                        }}
                                     >
                                         {getUserInitial()}
                                     </div>
                                     <div className="user-info">
-                                        <span className="user-name">{user.full_name}</span>
-                                        <span className="user-email">{user.email}</span>
+                                        <span className="user-name">
+                                            {user.full_name}
+                                        </span>
+                                        <span className="user-email">
+                                            {user.email}
+                                        </span>
                                     </div>
                                 </Link>
-                                <span className={`badge badge-${user.role === 'admin' ? 'danger' : user.role === 'librarian' ? 'warning' : 'primary'}`}>
+                                <span
+                                    className={`badge badge-${
+                                        user.role === "admin"
+                                            ? "danger"
+                                            : user.role === "librarian"
+                                            ? "warning"
+                                            : "primary"
+                                    }`}
+                                >
                                     {user.role}
                                 </span>
                                 <button

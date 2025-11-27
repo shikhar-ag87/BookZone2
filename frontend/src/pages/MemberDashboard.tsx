@@ -26,6 +26,7 @@ export function MemberDashboard() {
     );
     const [loading, setLoading] = useState(true);
     const [expandedSections, setExpandedSections] = useState({
+        allLoans: true,
         dueToday: true,
         dueSoon: true,
         overdue: true,
@@ -386,6 +387,101 @@ export function MemberDashboard() {
                             <div className="section-note">
                                 📌 These books are due today. Contact a
                                 librarian to return or renew them.
+                            </div>
+                        </div>
+                    )}
+                </div>
+            )}
+
+            {/* All Borrowed Books */}
+            {loans.length > 0 && (
+                <div className="dashboard-section">
+                    <div
+                        className="section-header"
+                        onClick={() => toggleSection("allLoans")}
+                    >
+                        <h2>📚 My Borrowed Books ({loans.length})</h2>
+                        <span className="toggle-icon">
+                            {expandedSections.allLoans ? "▼" : "▶"}
+                        </span>
+                    </div>
+                    {expandedSections.allLoans && (
+                        <div className="data-table card">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Book Title</th>
+                                        <th>Copy #</th>
+                                        <th>Checked Out</th>
+                                        <th>Due Date</th>
+                                        <th>Status</th>
+                                        <th>Renewals</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {loans.map((loan) => {
+                                        const daysUntil = getDaysUntilDue(
+                                            loan.due_date
+                                        );
+                                        const isOverdue = daysUntil < 0;
+                                        const isDueToday = daysUntil === 0;
+                                        const isDueSoon =
+                                            daysUntil > 0 && daysUntil <= 3;
+
+                                        return (
+                                            <tr key={loan.id}>
+                                                <td>
+                                                    <Link
+                                                        to={`/books/${loan.book_id}`}
+                                                        className="book-link"
+                                                    >
+                                                        {loan.book_title}
+                                                    </Link>
+                                                </td>
+                                                <td>#{loan.copy_number}</td>
+                                                <td>
+                                                    {formatDate(
+                                                        loan.checkout_date
+                                                    )}
+                                                </td>
+                                                <td>
+                                                    {formatDate(loan.due_date)}
+                                                </td>
+                                                <td>
+                                                    {isOverdue ? (
+                                                        <span className="badge badge-danger">
+                                                            Overdue (
+                                                            {Math.abs(
+                                                                daysUntil
+                                                            )}{" "}
+                                                            days)
+                                                        </span>
+                                                    ) : isDueToday ? (
+                                                        <span className="badge badge-warning">
+                                                            Due Today
+                                                        </span>
+                                                    ) : isDueSoon ? (
+                                                        <span className="badge badge-warning">
+                                                            Due in {daysUntil}{" "}
+                                                            days
+                                                        </span>
+                                                    ) : (
+                                                        <span className="badge badge-success">
+                                                            On Time
+                                                        </span>
+                                                    )}
+                                                </td>
+                                                <td>
+                                                    {loan.renewal_count || 0} of
+                                                    2
+                                                </td>
+                                            </tr>
+                                        );
+                                    })}
+                                </tbody>
+                            </table>
+                            <div className="section-note">
+                                📖 Contact a librarian to renew or return books.
                             </div>
                         </div>
                     )}

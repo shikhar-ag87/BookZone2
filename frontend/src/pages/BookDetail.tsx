@@ -64,6 +64,30 @@ export function BookDetail() {
         }
     };
 
+    const handleBorrow = async (copyId: number) => {
+        if (!user) {
+            setActionMessage({
+                type: "error",
+                text: "Please sign in to borrow books.",
+            });
+            return;
+        }
+
+        try {
+            await api.post("/loans", { copy_id: copyId });
+            setActionMessage({
+                type: "success",
+                text: "Book borrowed successfully! Check your dashboard for due date.",
+            });
+            fetchBook(); // Refresh to show updated copy status
+        } catch (err: any) {
+            setActionMessage({
+                type: "error",
+                text: err.response?.data?.detail || "Failed to borrow book.",
+            });
+        }
+    };
+
     if (loading) {
         return (
             <div className="container">
@@ -278,6 +302,18 @@ export function BookDetail() {
                                                 </div>
                                             )}
                                         </div>
+                                        {user &&
+                                            user.role === "member" &&
+                                            copy.status === "available" && (
+                                                <button
+                                                    onClick={() =>
+                                                        handleBorrow(copy.id)
+                                                    }
+                                                    className="btn btn-primary btn-sm mt-2"
+                                                >
+                                                    Borrow This Copy
+                                                </button>
+                                            )}
                                     </div>
                                 ))}
                             </div>

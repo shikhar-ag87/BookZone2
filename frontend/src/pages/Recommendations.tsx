@@ -4,6 +4,7 @@ import { useAuth } from "../contexts/AuthContext";
 import api from "../services/api";
 import { getBookCoverUrl, getPlaceholderCover } from "../utils/bookCover";
 import "./Search.css";
+import "./Catalog.css";
 
 interface Book {
     id: number;
@@ -93,9 +94,10 @@ const Recommendations: React.FC = () => {
 
     if (loading) {
         return (
-            <div className="search-container">
-                <div className="search-header">
+            <div className="catalog-container">
+                <div className="catalog-header">
                     <h1>📚 Recommended For You</h1>
+                    <p>Discovering books based on your preferences...</p>
                 </div>
                 <div className="loading">Loading recommendations...</div>
             </div>
@@ -104,11 +106,21 @@ const Recommendations: React.FC = () => {
 
     if (error) {
         return (
-            <div className="search-container">
-                <div className="search-header">
+            <div className="catalog-container">
+                <div className="catalog-header">
                     <h1>📚 Recommended For You</h1>
+                    <p>Personalized book suggestions just for you</p>
                 </div>
-                <div className="error-message">{error}</div>
+                <div
+                    className="error-message"
+                    style={{
+                        textAlign: "center",
+                        padding: "2rem",
+                        fontSize: "1.1rem",
+                    }}
+                >
+                    {error}
+                </div>
                 {preferences.length === 0 && (
                     <div style={{ textAlign: "center", marginTop: "1rem" }}>
                         <Link to="/profile" className="btn btn-primary">
@@ -121,23 +133,43 @@ const Recommendations: React.FC = () => {
     }
 
     return (
-        <div className="search-container">
-            <div className="search-header">
+        <div className="catalog-container">
+            <div className="catalog-header">
                 <h1>📚 Recommended For You</h1>
-                <p className="recommendations-subtitle">
+                <p
+                    style={{
+                        fontSize: "1.1rem",
+                        color: "#666",
+                        marginTop: "0.5rem",
+                    }}
+                >
                     Based on your preferences:{" "}
-                    {preferences.map((p) => p.genre_name).join(", ")}
+                    <strong style={{ color: "#2c3e50" }}>
+                        {preferences
+                            .slice(0, 3)
+                            .map((p) => p.genre_name)
+                            .join(", ")}
+                    </strong>
                 </p>
             </div>
 
             {books.length === 0 ? (
-                <div className="no-results">
+                <div
+                    className="no-results"
+                    style={{
+                        textAlign: "center",
+                        padding: "3rem",
+                        fontSize: "1.1rem",
+                    }}
+                >
                     <p>No books found matching your preferences.</p>
                 </div>
             ) : (
-                <div className="search-results">
-                    <div className="results-count">
-                        Found {books.length} recommended books
+                <div className="catalog-content">
+                    <div className="results-info">
+                        <span className="results-count">
+                            Found {books.length} recommended books
+                        </span>
                     </div>
                     <div className="books-grid">
                         {books.map((book) => (
@@ -152,13 +184,17 @@ const Recommendations: React.FC = () => {
                                                 ? getBookCoverUrl(book.isbn)
                                                 : getPlaceholderCover(
                                                       book.title
-                                                  )
+                                                  ) || ""
                                         }
                                         alt={book.title}
                                         className="book-cover"
                                         onError={(e) => {
-                                            e.currentTarget.src =
+                                            const placeholder =
                                                 getPlaceholderCover(book.title);
+                                            if (placeholder) {
+                                                e.currentTarget.src =
+                                                    placeholder;
+                                            }
                                         }}
                                     />
                                 </Link>

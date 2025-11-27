@@ -84,7 +84,8 @@ export function Home() {
                             <div className="feature-icon">⭐</div>
                             <h3>Personalized Recommendations</h3>
                             <p>
-                                Get book recommendations based on your genre preferences and reading history.
+                                Get book recommendations based on your genre
+                                preferences and reading history.
                             </p>
                         </div>
 
@@ -101,8 +102,8 @@ export function Home() {
                             <div className="feature-icon">💳</div>
                             <h3>Fine Management</h3>
                             <p>
-                                View and pay your fines with transparent
-                                pricing and tracking.
+                                View and pay your fines with transparent pricing
+                                and tracking.
                             </p>
                         </div>
                     </div>
